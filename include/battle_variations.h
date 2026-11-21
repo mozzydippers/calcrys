@@ -1,15 +1,6 @@
 #include "types.h"
 
-#include "constants/ability.h"
-#include "constants/file.h"
-#include "constants/item.h"
-#include "constants/move_effects.h"
-#include "constants/moves.h"
-#include "constants/species.h"
-
 #include "battle.h"
-#include "pokemon.h"
-#include "sprite.h"
 
 enum BattleVariationType {
     BATTLE_VARIATION_TYPE_TOTEM = 1,

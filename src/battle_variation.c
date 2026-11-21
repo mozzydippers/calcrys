@@ -259,7 +259,7 @@ struct PartyPokemon *InitialiseBattleVariationEnemy(void *taskManager, struct Ba
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
 
     BattleSetup_InitFromFieldSystem(setup, fieldSystem);
-    ov02_02247F30(fieldSystem, battleVariationBase->mainPokemon.species, battleVariationBase->mainPokemon.level, battleVariationBase->mainPokemon.forceShiny, setup);
+    FieldSystem_GenerateSingleWildPokemon(fieldSystem, battleVariationBase->mainPokemon.species, battleVariationBase->mainPokemon.level, battleVariationBase->mainPokemon.forceShiny, setup);
 
     struct PartyPokemon *mon = Party_GetMonByIndex(setup->party[BATTLER_ENEMY], 0);
 
