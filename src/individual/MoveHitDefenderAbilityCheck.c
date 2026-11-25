@@ -68,7 +68,7 @@ BOOL __attribute__((section(".init"))) MoveHitDefenderAbilityCheckInternal(struc
             && (sp->battlemon[sp->attack_client].condition == 0)
             && ((sp->oneSelfFlag[sp->defence_client].physical_damage) || (sp->oneSelfFlag[sp->defence_client].special_damage))
             && (!CanBattlerAvoidContactEffects(GetBattlerAbility(sp, sp->attack_client), HeldItemHoldEffectGet(sp, sp->attack_client), sp->current_move_index, sp->moveTbl[sp->current_move_index].flag))
-            && !HasType(sp, sp->attack_client, TYPE_GRASS)
+            && !HasType(bw, sp, sp->attack_client, TYPE_GRASS)
             && GetBattlerAbility(sp, sp->attack_client) != ABILITY_OVERCOAT
             && HeldItemHoldEffectGet(sp, sp->attack_client) != HOLD_EFFECT_SPORE_POWDER_IMMUNITY
 #ifndef DEBUG_BATTLE_SCENARIOS

@@ -154,7 +154,7 @@ BOOL BattleController_TryConsumeDamageReductionBerry(struct BattleSystem *bsys U
 void BattleController_ResetGeneralMoveFailureFlags(struct BattleStruct *ctx, int attack_client, BOOL setsMoveConditionalFailureFlag);
 
 BOOL CanHitThroughSemiInvulnerability(struct BattleStruct *ctx, int attacker, int defender);
-BOOL CanHitThroughProtect(struct BattleStruct *ctx, int attacker, int defender);
+BOOL CanHitThroughProtect(struct BattleSystem *bsys, struct BattleStruct *ctx, int attacker, int defender);
 BOOL CheckProtectedByAlly(struct BattleStruct *ctx, int ally, u16 *protectedMoveMessage);
 BOOL CheckProtectedBySelf(struct BattleStruct *ctx, int ally, u16 *protectedMoveMessage);
 BOOL CanMoveActivateEffectivenessBerry(struct BattleStruct *ctx);
@@ -2630,7 +2630,7 @@ BOOL BattleController_CheckSemiInvulnerability(struct BattleSystem *bsys UNUSED,
     return FALSE;
 }
 
-BOOL CanHitThroughProtect(struct BattleStruct *ctx, int attacker, int defender UNUSED)
+BOOL CanHitThroughProtect(struct BattleSystem *bsys, struct BattleStruct *ctx, int attacker, int defender UNUSED)
 {
     u32 moveHasProtectFlag = (ctx->moveTbl[ctx->current_move_index].flag & FLAG_PROTECT) != 0;
     u32 ability = GetBattlerAbility(ctx, attacker);
@@ -2737,7 +2737,7 @@ BOOL BattleController_CheckProtect(struct BattleSystem *bsys, struct BattleStruc
 {
     if (ctx->oneTurnFlag[defender].protectFlag
         && !ctx->futureSightHitTurn
-        && !CanHitThroughProtect(ctx, ctx->attack_client, defender)) {
+        && !CanHitThroughProtect(bsys, ctx, ctx->attack_client, defender)) {
         BOOL protectedByAlly = FALSE;
         BOOL protectedBySelf = FALSE;
         u16 protectedMoveMessage = 0;
@@ -2778,7 +2778,7 @@ BOOL BattleController_CheckProtect(struct BattleSystem *bsys, struct BattleStruc
     return FALSE;
 }
 
-BOOL BattleController_CheckPsychicTerrain(struct BattleSystem *bsys UNUSED, struct BattleStruct *ctx, int defender)
+BOOL BattleController_CheckPsychicTerrain(struct BattleSystem *bsys, struct BattleStruct *ctx, int defender)
 {
     // Handle Psychic Terrain
     // Block any natural priority move or a move made priority by an ability, if the terrain is Psychic Terrain
@@ -2786,7 +2786,7 @@ BOOL BattleController_CheckPsychicTerrain(struct BattleSystem *bsys UNUSED, stru
     if (ctx->terrainOverlay.type == PSYCHIC_TERRAIN
         && !ctx->futureSightHitTurn
         && ctx->terrainOverlay.numberOfTurnsLeft > 0
-        && MoldBreakerIsClientGrounded(ctx, ctx->attack_client, defender)
+        && MoldBreakerIsClientGrounded(bsys, ctx, ctx->attack_client, defender)
         && ctx->clientPriority[ctx->attack_client] > 0
         && CurrentMoveShouldNotBeExemptedFromPriorityBlocking(ctx, ctx->attack_client, defender)) {
         BattleController_ResetGeneralMoveFailureFlags(ctx, ctx->attack_client, TRUE);

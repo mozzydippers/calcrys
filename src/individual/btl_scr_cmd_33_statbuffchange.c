@@ -352,7 +352,7 @@ BOOL btl_scr_cmd_33_statbuffchange(void *bw, struct BattleStruct *sp)
                     sp->mp.param[0] = CreateNicknameTag(sp, sp->state_client);
                     prevented = TRUE;
                     noPopup = TRUE;
-                } else if (CheckSideAbility(bw, sp, CHECK_ABILITY_SAME_SIDE_HP, sp->state_client, ABILITY_FLOWER_VEIL) != 0 && HasType(sp, sp->state_client, TYPE_GRASS)) // and target has grass type
+                } else if (CheckSideAbility(bw, sp, CHECK_ABILITY_SAME_SIDE_HP, sp->state_client, ABILITY_FLOWER_VEIL) != 0 && HasType(bw, sp, sp->state_client, TYPE_GRASS)) // and target has grass type
                 {
                     popupClient = (GetBattlerAbility(sp, sp->state_client) == ABILITY_FLOWER_VEIL) ? sp->state_client : BATTLER_ALLY(sp->state_client);
                     sp->mp.id = BATTLE_MSG_FLOWER_VEIL_PETALS;
