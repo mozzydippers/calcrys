@@ -1017,7 +1017,7 @@ TaskManager_GetFieldSystem = 0x0205064C | 1;
 BattleSetup_New = 0x020518D8 | 1;
 BattleSetup_InitFromFieldSystem = 0x02051F00 | 1;
 
-ov02_02247F30 = 0x02247F30 | 1;
+FieldSystem_GenerateSingleWildPokemon = 0x02247F30 | 1;
 Save_GameStats_Get = 0x0202CF54 | 1;
 GameStats_Inc = 0x0202D0FC | 1;
 CallTask_StartEncounter = 0x0205085C | 1;

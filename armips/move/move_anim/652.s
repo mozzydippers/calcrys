@@ -17,12 +17,13 @@ a010_652:
     addparticle 1, 0, 0
 
 
+    wait 100
+
+
     // Calm Mind
     loadparticlefromspa 0, 365
     callfunction 33, 5, 0, 1, 0, 12, 0, "NaN", "NaN", "NaN", "NaN", "NaN"
     waitstate
-
-    wait 500
 
     repeatse 1936, -117, 2, 4
     addparticle 0, 0, 3
@@ -31,6 +32,18 @@ a010_652:
     unloadparticle 0
     callfunction 33, 5, 0, 1, 12, 0, 0, "NaN", "NaN", "NaN", "NaN", "NaN"
     waitstate
+
+
+    // Focus Blast
+    loadparticlefromspa 0, SPA_SHATTERED_PSYCHE_1
+    playsepan 1530, -117
+    addparticle 0, 0, 17
+    cmd37 6, 0, 1, 2, 0, 0, 0, "NaN", "NaN"
+    addparticle 0, 1, 17
+    cmd37 6, 0, 1, 2, 0, 0, 0, "NaN", "NaN"
+    wait 80
+    waitparticle
+    unloadparticle 0
 
 
     unloadparticle 1
@@ -67,18 +80,6 @@ a010_652:
     waitforchangebg2
     callfunction 76, 1, 50, "NaN", "NaN", "NaN", "NaN", "NaN", "NaN", "NaN", "NaN", "NaN"
     waitforchangebg
-
-
-    // Focus Blast
-    loadparticlefromspa 0, SPA_SHATTERED_PSYCHE_1
-    playsepan 1530, -117
-    addparticle 0, 0, 17
-    cmd37 6, 0, 1, 2, 0, 0, 0, "NaN", "NaN"
-    addparticle 0, 1, 17
-    cmd37 6, 0, 1, 2, 0, 0, 0, "NaN", "NaN"
-    wait 80
-    waitparticle
-    unloadparticle 0
 
 
     // Flail

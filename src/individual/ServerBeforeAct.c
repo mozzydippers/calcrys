@@ -130,12 +130,12 @@ void __attribute__((section(".init"))) ServerBeforeActInternal(struct BattleSyst
 #endif
                 newBS.needZMove[client_no] = FALSE;
                 newBS.needDynamax[client_no] = FALSE;
+
                 flag = FALSE;
                 if (sp->playerActions[0][3] != SELECT_ESCAPE_COMMAND && sp->playerActions[2][3] != SELECT_ESCAPE_COMMAND) {
                     // player requests mega
                     if (!(client_no & 1) && (newBS.playerWantMega & No2Bit(client_no)) != 0) {
                         if (CheckCanMega(sp, client_no)) {
-                            sp->battlemon[client_no].canMega = 1;
                             flag = TRUE;
                         }
 
@@ -158,21 +158,22 @@ void __attribute__((section(".init"))) ServerBeforeActInternal(struct BattleSyst
                                 newBS.needTerastallize[client_no] = TRUE;
                             }
                         }
+
                         // TODO: handle changing moves properly
                         if (IS_DYNAMAXED(sp, client_no)) {
                             newBS.SideMaxMoveBaseMove[client_no] = GetBattlerSelectedMove(sp, client_no);
                         }
+                    }
 
-                        if (flag) {
-                            // 應該沒需要在這裡處理
-                            // sp->battlemon[client_no].form_no = GrabMegaTargetForm(sp->battlemon[client_no].species, sp->battlemon[client_no].item);
-                            // BattleFormChange(client_no, sp->battlemon[client_no].form_no, bw, sp, FALSE);
-                            sp->battlemon[client_no].canMega = 1;
-                            newBS.needMega[client_no] = MEGA_NEED;
-                            if (!DoesSideHave2Battlers(bw, client_no)) {
-                                int ally = BATTLER_ALLY(client_no);
-                                newBS.SideMega[ally] = TRUE;
-                            }
+                    if (flag) {
+                        // 應該沒需要在這裡處理
+                        // sp->battlemon[client_no].form_no = GrabMegaTargetForm(sp->battlemon[client_no].species, sp->battlemon[client_no].item);
+                        // BattleFormChange(client_no, sp->battlemon[client_no].form_no, bw, sp, FALSE);
+                        sp->battlemon[client_no].canMega = 1;
+                        newBS.needMega[client_no] = MEGA_NEED;
+                        if (!DoesSideHave2Battlers(bw, client_no)) {
+                            int ally = BATTLER_ALLY(client_no);
+                            newBS.SideMega[ally] = TRUE;
                         }
                     }
                 }

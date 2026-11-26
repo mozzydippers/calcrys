@@ -1885,7 +1885,7 @@ struct BattleSetup LONG_CALL *BattleSetup_New(int heapID, u32 battleFlags);
 
 void LONG_CALL BattleSetup_InitFromFieldSystem(struct BattleSetup *setup, FieldSystem *fieldSystem);
 
-void LONG_CALL ov02_02247F30(FieldSystem *fieldSystem, u16 mon, u8 level, BOOL shiny, struct BattleSetup *setup);
+void LONG_CALL FieldSystem_GenerateSingleWildPokemon(FieldSystem *fieldSystem, u16 mon, u8 level, BOOL shiny, struct BattleSetup *setup);
 
 void LONG_CALL *Save_GameStats_Get(void *saveData);
 
