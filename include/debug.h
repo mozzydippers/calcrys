@@ -54,7 +54,7 @@
 // #define DEBUG_INIT_PC_BOXES_WITH_MONS
 
 // DEBUG_PRINT_HEAP_OVERFLOW_MESSAGES will cause any crash from a heap overflow to display error information
-#define DEBUG_PRINT_HEAP_OVERFLOW_MESSAGES
+// #define DEBUG_PRINT_HEAP_OVERFLOW_MESSAGES
 
 // DEBUG_PRINT_HEAP_OVERFLOW_MESSAGES_ASSERT_FAIL will cause any GF_AssertFail call to display error information, even those that would normally in vanilla work fine
 // #define DEBUG_PRINT_HEAP_OVERFLOW_MESSAGES_ASSERT_FAIL
@@ -63,10 +63,10 @@
 #define DEBUG_ALWAYS_OBEY
 
 // DEBUG_SWITCH_IN_ABILITY_CHECK turns on a number of debug prints related to the switch-in logic
-#define DEBUG_SWITCH_IN_ABILITY_CHECK
+// #define DEBUG_SWITCH_IN_ABILITY_CHECK
 
 // DEBUG_ENDTURN_LOGIC turns on a number of debug prints related to the end-turn logic
-#define DEBUG_ENDTURN_LOGIC
+// #define DEBUG_ENDTURN_LOGIC
 
 // DEBUG_BEFORE_MOVE_LOGIC turns on a number of debug prints related to the before-move logic
 // #define DEBUG_BEFORE_MOVE_LOGIC

@@ -38,7 +38,7 @@ const HiddenItemData sHiddenItemParam[] = {
     { ITEM_SUPER_POTION, 1, 0, 0, 97 }, // R32 N
     { ITEM_FULL_HEAL, 1, 0, 0, 6 }, // Azalea Town
     { ITEM_GREAT_BALL, 1, 0, 0, 27 }, // Slowpoke Well Entrance
-    { ITEM_SUPER_POTION, 1, 0, 0, 28 }, // Slowpoke Well B1F Rock
+    { ITEM_KINGS_ROCK, 1, 0, 0, 28 }, // Slowpoke Well B1F Rock
     { ITEM_FULL_HEAL, 1, 0, 0, 29 }, // Slowpoke Well B1F Ladder
     { ITEM_ANTIDOTE, 1, 0, 0, 30 }, // Ilex Forest W
     { ITEM_SUPER_POTION, 1, 0, 0, 31 }, // Ilex Forest

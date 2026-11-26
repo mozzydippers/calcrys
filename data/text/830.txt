@@ -219,7 +219,7 @@ An item to be held by a Pokémon.\nThis light, sharp claw lets the\nholder move 
 The comforting chime of this bell\ncalms the listener, making it friendly.\nIt’s loved by certain Pokémon.
 An item to be held by a Pokémon.\nIt snaps the user out of move-binding\neffects to move freely--but only once.
 An item to be held by a Pokémon.\nThis curious headband boosts Attack\nbut only allows the use of one move.
-An impressive icon that conveys a\nkingly nobility.\nIt’s loved by a certain Pokémon.
+An item to be held by a Pokémon.\nWhen the holder successfully inflicts\ndamage, the target may also flinch.
 An item to be held by a Pokémon.\nIt’s a shiny silver powder that boosts\nthe power of the holder’s Bug-type moves.
 An item to be held by a Pokémon.\nIt doubles any prize money received\nif the holding Pokémon joins a battle.
 An item to be held by a Pokémon.\nIt helps keep wild Pokémon away when\nthe holder is the head of the party.

@@ -4534,7 +4534,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
             },
             .wildHeldItems = {
                 .common = ITEM_NONE,
-                .rare = ITEM_KINGS_ROCK,
+                .rare = ITEM_NONE,
             },
             .genderRatio = 127,
             .hatchCycles = 20,

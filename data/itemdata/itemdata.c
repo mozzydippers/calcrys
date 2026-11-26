@@ -14379,7 +14379,7 @@ const ITEMDATA __data[] =
 [ITEM_KINGS_ROCK] =
 {
     ITEM_PRICE(10000),
-    .holdEffect = 0,
+    .holdEffect = HOLD_EFFECT_SOMETIMES_FLINCH,
     .holdEffectParam = 10,
     .pluckEffect = 0,
     .flingEffect = 26,
